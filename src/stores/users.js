@@ -5,6 +5,7 @@ import router from "@/router";
 import { AUTH, DB } from "@/utils/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut} from 'firebase/auth'
 import { getDoc, doc, setDoc } from 'firebase/firestore'
+import errorCodes from '@/utils/fbcodes'
 
 const DEFAULT_USER = {
   uid:null,
@@ -24,6 +25,41 @@ export const useUserStore = defineStore('user',{
     setUser(user){
       this.user = {...this.user,...user};
       this.auth = true;
+    },
+    async getUserProfile(uid){
+      try{
+          const userRef = await getDoc(doc(DB,'users',uid))
+          if(!userRef.exists()){
+            throw new Error('Could not find user')
+          }
+          return userRef.data()
+      } catch(error){
+        throw new Error(error)
+      }
+    },
+    async signIn(formData){
+      try{
+         this.loading = true;
+
+         /// SIGN IN USER
+         const response = await signInWithEmailAndPassword(
+            AUTH,
+            formData.email,
+            formData.password
+         )
+
+         // GET USER DATA
+         const userData = await this.getUserProfile(response.user.uid)
+
+         // UPDATE LOCAL STORE
+         this.setUser(userData)
+
+         router.push({name:'dashboard'})
+      } catch(error){
+        throw new Error(errorCodes(error.code))
+      } finally{
+        this.loading = false;
+      }
     },
     async register(formData){
       try{
@@ -49,7 +85,7 @@ export const useUserStore = defineStore('user',{
 
         router.push({name:'dashboard'})
       } catch(error){
-        console.log(error)
+        throw new Error(errorCodes(error.code))
       } finally{
         this.loading = false;
       }

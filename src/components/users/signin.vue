@@ -101,7 +101,7 @@
             userStore.register(values)
         } else {
             // sign in
-            console.log(values)
+            userStore.signIn(values)
         }
     }
 
