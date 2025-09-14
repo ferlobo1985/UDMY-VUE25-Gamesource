@@ -3,7 +3,7 @@
 
         <div class="text-center" v-show="userStore.loading">
             <v-progress-circular
-                ndeterminate
+                indeterminate
                 color="primary"
             />
         </div>
@@ -82,6 +82,10 @@
     import * as yup from 'yup'
     import { ref } from 'vue';
 
+    // TOASTS
+    import { useToast } from 'vue-toast-notification';
+    const $toast = useToast()
+
     // AUTH STORE
     import { useUserStore } from '@/stores/users';
     const userStore = useUserStore();
@@ -104,5 +108,20 @@
             userStore.signIn(values)
         }
     }
+
+    userStore.$onAction(({name,after, onError})=>{
+        if(name === 'register' || name === 'signIn'){
+            after(()=>{
+                // SUCCES TOAST
+                $toast.success('Welcome !!')
+            }),
+            onError((error)=>{
+                /// ERROR TOAST
+                $toast.error(error.message)
+            })
+        }
+    })
+
+
 
 </script>
