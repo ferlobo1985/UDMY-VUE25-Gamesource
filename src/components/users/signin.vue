@@ -1,7 +1,15 @@
 <template>
    <div class="signin_container">
 
-        <Form @submit="onSubmit" :validation-schema="formSchema"> 
+        <div class="text-center" v-show="userStore.loading">
+            <v-progress-circular
+                ndeterminate
+                color="primary"
+            />
+        </div>
+
+
+        <Form @submit="onSubmit" :validation-schema="formSchema" v-show="!userStore.loading"> 
             <h1 v-text="!type ?'Sign in':'Register'"></h1>
 
             <div class="form-group">
@@ -74,19 +82,23 @@
     import * as yup from 'yup'
     import { ref } from 'vue';
 
+    // AUTH STORE
+    import { useUserStore } from '@/stores/users';
+    const userStore = useUserStore();
+
     const type = ref(false);
     const formSchema = yup.object({
         email: yup.string()
         .required('The email is required')
         .email('Not a valid email'),
-        passwords: yup.string()
+        password: yup.string()
         .required('The password is required')
     });
 
     function onSubmit(values,{resetForm}){
         if(type.value){
             /// register
-            console.log(values)
+            userStore.register(values)
         } else {
             // sign in
             console.log(values)
