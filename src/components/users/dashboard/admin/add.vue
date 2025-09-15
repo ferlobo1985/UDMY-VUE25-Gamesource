@@ -61,6 +61,13 @@
 
       <!-- 4-WYSIWYG -->
       <div class="mb-4">
+         <WYSIWYG/>
+      </div>
+
+
+
+      <!-- 5-Rating -->
+      <div class="mb-4">
          <Field name="rating" value="Select a rating" v-slot="{field,errors,errorMessage}">
             <select
                v-bind="field"
@@ -112,6 +119,8 @@
    import {ref} from 'vue'
    import {Field,Form} from 'vee-validate'
    import ArticleSchema from './schema';
+   /// WYSIWYG
+   import WYSIWYG from '@/utils/wysiwyg.vue'
 
    const loading = ref(false)
    const ratingArray = [0,1,2,3,4,5];

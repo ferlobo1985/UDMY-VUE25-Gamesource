@@ -11,9 +11,9 @@ const ArticleSchema = {
     .required('The excerpt is required')
     .min(100,'Make the title bigger')
     .max(400,'Make the title shorter'),
-    // editor:yup.string()
-    // .required('The content is required')
-    // .min(50,'Make the content bigger')
+    editor:yup.string()
+    .required('The content is required')
+    .min(50,'Make the content bigger'),
     rating:yup.string()
     .required('The excerpt is required')
     .notOneOf(['Select a rating'],'You need to select a rating'),
