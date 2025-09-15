@@ -143,7 +143,17 @@
    const veditor = ref('');
 
    function onSubmit(values,{ resetform }){
-      console.log(values)
+      loading.value = true;
+      articleStore.addArticle(values)
+      .then(()=>{
+         $toast.success('New article added')
+      })
+      .catch((error)=>{
+         $toast.error(error.message)
+      })
+      .finally(()=>{
+         loading.value = false;
+      })
    }
 
    function updateEditor(value){
