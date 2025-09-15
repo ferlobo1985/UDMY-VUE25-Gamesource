@@ -21,6 +21,11 @@ export const useUserStore = defineStore('user',{
     user: DEFAULT_USER,
     auth: false
   }),
+  getters:{
+    getUserData(state){
+      return state.user
+    }
+  },
   actions:{
     setUser(user){
       this.user = {...this.user,...user};
