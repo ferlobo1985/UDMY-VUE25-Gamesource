@@ -1,0 +1,3 @@
+<template>
+    Dashboard main
+</template>

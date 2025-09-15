@@ -1,0 +1,3 @@
+<template>
+   EDIT  posts
+</template>
