@@ -8,23 +8,31 @@
             </div>
             <div>
                 <ul>
-                    <li>
+                    <li v-if="!userStore.auth"> 
                         <RouterLink :to="{name:'signin'}">
                             Sign in
                         </RouterLink>
                     </li>
-                    <li>
-                        <span>
-                            Logout
-                        </span>
-                    </li>
-                    <li>
-                        <RouterLink :to="{name:'dashboard'}">
-                            Dashboard
-                        </RouterLink>
-                    </li>
+                    <span v-if="userStore.auth">
+                        <li @click="userStore.signOut()">
+                            <span>
+                                Logout
+                            </span>
+                        </li>
+                        <li>
+                            <RouterLink :to="{name:'dashboard'}">
+                                Dashboard
+                            </RouterLink>
+                        </li>
+                    </span>
+                    
                 </ul>
             </div>
         </div>
     </header>
 </template>
+
+<script setup>
+    import { useUserStore } from '@/stores/users';
+    const userStore = useUserStore()
+</script>
