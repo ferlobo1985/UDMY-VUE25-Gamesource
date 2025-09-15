@@ -26,6 +26,14 @@ export const useUserStore = defineStore('user',{
       this.user = {...this.user,...user};
       this.auth = true;
     },
+    async autoSignIn(uid){
+      try{
+        const userData = await this.getUserProfile(uid)
+        this.setUser(userData)
+      } catch(error){
+        throw new Error(errorCodes(error.code))
+      }
+    },
     async getUserProfile(uid){
       try{
           const userRef = await getDoc(doc(DB,'users',uid))
