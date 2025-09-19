@@ -20,6 +20,9 @@ export const useArticleStore = defineStore('article',{
         adminLastVisible:''
     }),
     getters:{
+        getHomeArticles(state){
+            return state.homeArticles;
+        },
         getFeaturedSlides(state){
             return state.homeArticles.slice(0,2)
         }  

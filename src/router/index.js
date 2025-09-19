@@ -4,6 +4,7 @@ import { isAuth, isLoggedIn} from '@/composables/auth'
 import Home from '@/components/home/index.vue'
 import Signin from '@/components/users/signin.vue'
 import NotFound from '@/components/404.vue'
+import Article from '@/components/articles/article.vue'
 
 import Dashboard from '@/components/users/dashboard/index.vue'
 import DashboardMain from '@/components/users/dashboard/main.vue'
@@ -18,6 +19,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: Home},
+    { path:'/article/:id', component:Article, name:'article'},
     { path: '/signin', name: 'signin', component: Signin, beforeEnter:isLoggedIn},
     { path: '/user/dashboard', component: Dashboard,beforeEnter:isAuth, children:[
       { path:'',component: DashboardMain,name:'dashboard'},
