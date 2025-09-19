@@ -4,7 +4,7 @@ import { useUserStore } from "@/stores/users"
 
 // FIREBASE
 import {  DB } from "@/utils/firebase";
-import { getDoc, doc, setDoc, collection, serverTimestamp, updateDoc, query, orderBy, limit, getDocs, startAfter } from 'firebase/firestore'
+import { getDoc, doc, setDoc, collection, serverTimestamp, updateDoc, query, orderBy, limit, getDocs, startAfter, deleteDoc } from 'firebase/firestore'
 
  /// TOAST
 import { useToast } from 'vue-toast-notification';
@@ -115,6 +115,21 @@ export const useArticleStore = defineStore('article',{
                 $toast.error(error.message)
                 throw new Error(error)
             }
+        },
+        async removeById(articleID){
+            try {
+                await deleteDoc(doc(DB,'articles',articleID));
+
+                const newList = this.adminArticles.filter(x=>{
+                    return x.id != articleID
+                })
+                this.adminArticles = newList;
+                $toast.success('Removed !!!')
+            } catch (error) {
+                $toast.error(error.message)
+                throw new Error(error)
+            }
         }
+
     }
 })
