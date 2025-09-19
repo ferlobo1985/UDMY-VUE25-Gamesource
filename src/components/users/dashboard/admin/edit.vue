@@ -148,13 +148,7 @@
 
    function onSubmit(values,{ resetform }){
       loading.value = true;
-      articleStore.addArticle(values)
-      .then(()=>{
-         $toast.success('New article added')
-      })
-      .catch((error)=>{
-         $toast.error(error.message)
-      })
+      articleStore.updateArticle(route.params.id,values)
       .finally(()=>{
          loading.value = false;
       })

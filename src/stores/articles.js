@@ -4,7 +4,7 @@ import { useUserStore } from "@/stores/users"
 
 // FIREBASE
 import {  DB } from "@/utils/firebase";
-import { getDoc, doc, setDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { getDoc, doc, setDoc, collection, serverTimestamp, updateDoc } from 'firebase/firestore'
 
  /// TOAST
 import { useToast } from 'vue-toast-notification';
@@ -20,6 +20,19 @@ export const useArticleStore = defineStore('article',{
         adminLastVisible:''
     }),
     actions:{
+        async updateArticle(id,formData){
+            try {
+                const docRef = doc(DB,'articles',id);
+                await updateDoc(docRef,{
+                    ...formData
+                });
+                $toast.success('Updated !!')
+                return true;
+            } catch (error) {
+                $toast.error(error.message)
+                throw new Error(error)
+            }
+        },
         async getArticleById(id){
             try{
                 const docRef = await getDoc(doc(DB,'articles',id));
