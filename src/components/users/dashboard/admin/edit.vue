@@ -147,7 +147,11 @@
    const article = ref({})
 
    function onSubmit(values,{ resetform }){
-      
+      loading.value = true;
+      articleStore.updateArticle(route.params.id,values)
+      .finally(()=>{
+         loading.value = false;
+      })
    }
 
    function updateEditor(value){
