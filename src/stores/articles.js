@@ -129,6 +129,20 @@ export const useArticleStore = defineStore('article',{
                 $toast.error(error.message)
                 throw new Error(error)
             }
+        },
+        async getArticles(docLimit){
+            try {
+                const q = query(articleCol, orderBy('timestamp','desc'),limit(docLimit));
+                const querySnapshot = await getDocs(q);
+
+                const articles = querySnapshot.docs.map(doc=>({
+                    id:doc.id,
+                    ...doc.data()
+                }));
+                this.homeArticles = articles;
+            } catch (error) {
+                throw new Error(error.message)
+            }
         }
 
     }
