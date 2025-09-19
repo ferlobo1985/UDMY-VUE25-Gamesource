@@ -42,6 +42,7 @@
     import StarterKit from '@tiptap/starter-kit';
 
     const emit = defineEmits(['update'])
+    const props = defineProps(['content'])
     const editor = new Editor({
         content:'',
         extensions:[
@@ -51,4 +52,15 @@
             emit('update',editor.getHTML())
         }
     })
+
+    watch(()=>props.content,()=>{
+        loadContent()
+    })
+
+    function loadContent(){
+        if(props.content){
+            editor.commands.setContent(props.content)
+        }
+    }
+
 </script>

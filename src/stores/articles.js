@@ -6,6 +6,11 @@ import { useUserStore } from "@/stores/users"
 import {  DB } from "@/utils/firebase";
 import { getDoc, doc, setDoc, collection, serverTimestamp } from 'firebase/firestore'
 
+ /// TOAST
+import { useToast } from 'vue-toast-notification';
+const $toast = useToast();
+
+
 let articleCol = collection(DB,'articles')
 
 export const useArticleStore = defineStore('article',{
@@ -15,6 +20,18 @@ export const useArticleStore = defineStore('article',{
         adminLastVisible:''
     }),
     actions:{
+        async getArticleById(id){
+            try{
+                const docRef = await getDoc(doc(DB,'articles',id));
+                if(!docRef.exists()){
+                    throw new Error('Could not find document')
+                }
+                return docRef.data();
+            } catch(error){
+                $toast.error(error.message)
+                router.push({name:'404'})
+            }
+        },
         async addArticle(formData){
             try{
                 /// GET USER PROFILE

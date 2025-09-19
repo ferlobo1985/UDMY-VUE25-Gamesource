@@ -3,6 +3,7 @@ import { isAuth, isLoggedIn} from '@/composables/auth'
 
 import Home from '@/components/home/index.vue'
 import Signin from '@/components/users/signin.vue'
+import NotFound from '@/components/404.vue'
 
 import Dashboard from '@/components/users/dashboard/index.vue'
 import DashboardMain from '@/components/users/dashboard/main.vue'
@@ -10,6 +11,8 @@ import UserProfile from '@/components/users/dashboard/pages/user_profile.vue'
 import AdminArticles from '@/components/users/dashboard/admin/articles.vue'
 import AdminAddArticles from '@/components/users/dashboard/admin/add.vue'
 import AdminEditArticles from '@/components/users/dashboard/admin/edit.vue'
+
+
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -23,6 +26,7 @@ const router = createRouter({
       { path:'articles/add',component: AdminAddArticles,name:'admin_add'},
       { path:'articles/edit/:id',component: AdminEditArticles,name:'admin_edit'},
     ]},
+    { path: '/:notFound(.*)*', name: '404', component: NotFound},
 
   ],
 })
