@@ -19,6 +19,11 @@ export const useArticleStore = defineStore('article',{
         adminArticles:'',
         adminLastVisible:''
     }),
+    getters:{
+        getFeaturedSlides(state){
+            return state.homeArticles.slice(0,2)
+        }  
+    },
     actions:{
         async updateArticle(id,formData){
             try {
