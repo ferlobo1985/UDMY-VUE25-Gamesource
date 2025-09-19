@@ -4,7 +4,7 @@ import { useUserStore } from "@/stores/users"
 
 // FIREBASE
 import {  DB } from "@/utils/firebase";
-import { getDoc, doc, setDoc, collection, serverTimestamp, updateDoc, query, orderBy, limit, getDocs } from 'firebase/firestore'
+import { getDoc, doc, setDoc, collection, serverTimestamp, updateDoc, query, orderBy, limit, getDocs, startAfter } from 'firebase/firestore'
 
  /// TOAST
 import { useToast } from 'vue-toast-notification';
@@ -66,6 +66,34 @@ export const useArticleStore = defineStore('article',{
                 router.push({name:'admin_articles',query:{reload:true}})
                 return true
             } catch(error){
+                throw new Error(error)
+            }
+        },
+        async adminGetMoreArticles(docLimit){
+            try {
+                if(this.adminLastVisible){
+                    let oldArticles = this.adminArticles;
+                    const q = query(
+                        articleCol, 
+                        orderBy('timestamp','desc'),
+                        startAfter(this.adminLastVisible),
+                        limit(docLimit)
+                    );
+                    const querySnapshot = await getDocs(q);
+                    const lastVisible = querySnapshot.docs[querySnapshot.docs.length-1];
+                    const newArticles = querySnapshot.docs.map(doc=>({
+                        id:doc.id,
+                        ...doc.data()
+                    }))
+
+                    this.adminArticles = [
+                        ...oldArticles,
+                        ...newArticles
+                    ]
+                    this.adminLastVisible = lastVisible
+                }
+            } catch (error) {
+                $toast.error(error.message)
                 throw new Error(error)
             }
         },
