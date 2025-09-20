@@ -1,29 +1,28 @@
-# .
+rules_version = '2';
 
-This template should help get you started developing with Vue 3 in Vite.
+service cloud.firestore {
+  match /databases/{database}/documents {
 
-## Recommended IDE Setup
+	
+	function isAuthenticated(){
+  	return request.auth.uid != null
+  }
+  
+  function isAuthAndAdmin(){
+  	return request.auth.uid != null
+    && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true
+  }
+  
+  match /articles/{documents=**}{
+  	allow read:if true;
+    allow create,write,update,delete: if isAuthAndAdmin()
+  }
+  
+  match /users/{userId}{
+  	allow read,update,delete:if request.auth.uid == userId;
+    allow create: if isAuthenticated();
+  }
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+  }
+}
