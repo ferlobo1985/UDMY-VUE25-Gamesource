@@ -4,8 +4,13 @@ import router from "@/router";
 // FIREBASE
 import { AUTH, DB } from "@/utils/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut} from 'firebase/auth'
-import { getDoc, doc, setDoc } from 'firebase/firestore'
+import { getDoc, doc, setDoc, updateDoc } from 'firebase/firestore'
 import errorCodes from '@/utils/fbcodes'
+
+
+/// TOAST
+import { useToast } from "vue-toast-notification";
+const $toast = useToast()
 
 const DEFAULT_USER = {
   uid:null,
@@ -24,12 +29,30 @@ export const useUserStore = defineStore('user',{
   getters:{
     getUserData(state){
       return state.user
+    },
+    getUserId(state){
+      return state.user.uid
     }
   },
   actions:{
     setUser(user){
       this.user = {...this.user,...user};
       this.auth = true;
+    },
+    async updateProfile(formData){
+      try {
+        const userRef = doc(DB,'users',this.getUserId);
+        await updateDoc(userRef,{
+          ...formData
+        })
+
+        this.setUser(formData)
+        $toast.success('Updated:)') 
+        return true;
+      } catch (error) {
+        $toast.error(error.message) 
+        throw new Error(errorCodes(error.code))
+      }
     },
     async signOut(){
         await signOut(AUTH);

@@ -20,8 +20,10 @@ export const updateProfile = () => {
     
     function onSubmit(values){
         loading.value = true;
-        //// usestore 
-        //// loading to false
+        userStore.updateProfile(values)
+        .finally(()=>{
+            loading.value = false;
+        })
     }
 
     return { loading, formSchema, onSubmit, firstname, lastname }
